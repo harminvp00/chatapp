@@ -1,7 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 const AuthContext = createContext();
 import api from "../api/api.js";
-import { useNavigate } from "react-router-dom";
 
 // Auth provider 
 export default function AuthProvider({ children }) {
@@ -36,6 +35,7 @@ export default function AuthProvider({ children }) {
       },
     });
     setUser(response.data.user);
+
     return response.data.user;
   };
 
@@ -60,10 +60,8 @@ export default function AuthProvider({ children }) {
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
-
   if (!context) {
     throw new Error("useAuth must be used inside AuthProvider");
   }
-
   return context;
 };
