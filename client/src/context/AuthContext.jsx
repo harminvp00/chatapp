@@ -1,11 +1,19 @@
 import { createContext, useContext, useEffect, useState } from "react";
 const AuthContext = createContext();
 import api from "../api/api.js";
+import { useNavigate } from "react-router-dom";
 
+// Auth provider 
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setloading] = useState(false);
 
+  // useEffect call on every refresh 
+  useEffect(() => {
+    getCurrentUser();
+  }, []);
+
+  // function for fetch current user details 
   async function getCurrentUser() {
     try {
       const uri = `${import.meta.env.VITE_SERVER_URI}/auth/me`;
@@ -18,13 +26,9 @@ export default function AuthProvider({ children }) {
     }
   }
 
-  useEffect(() => {
-    getCurrentUser();
-  }, []);
-
+  // function to login user into the system 
   const login = async (formData) => {
     const uri = `${import.meta.env.VITE_SERVER_URI}/auth/login`;
-
     const response = await api.post(uri, formData, {
       withCredentials: true,
       headers: {

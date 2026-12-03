@@ -3,6 +3,7 @@ import { profileUpdateService } from "./profile.service.js"
 export const profileUpdateController = async (req, res) => {
 
     try {
+        console.log(req.body);
         // ===================================================
         // replace this condition with the zod condition soon
         // temporaray condition to make feature work without zod validation
@@ -24,6 +25,7 @@ export const profileUpdateController = async (req, res) => {
         return res.status(200).json(results);
 
     } catch (error) {
+        console.log(error  )
         return res.status(400).json({
             success: false,
             message: error.name

@@ -32,10 +32,8 @@ export const getUser = async (id, db = prisma) => {
         select: {
           bio: true,
           birthday: true,
-          home_address: true,
           gender: true,
           phone: true,
-          prefer_language: true,
           username: true
         }
       },

@@ -24,9 +24,8 @@ export const ProfilePicture = ({ handleLogout }) => {
                 <div className={`mb-4 flex ${(user?.profile?.bio) ? "" : "justify-center"}`}>
                     {
                         user?.profile?.bio ?
-
                             // show bio when user have it   
-                            <p className="p-2"> user?.profile?.bio </p>
+                            <p className="p-2"> {user?.profile?.bio} </p>
                             :
                             // add bio button appear when user have no bio
                             <div className="border border-dashed rounded-2xl px-2 py-1 flex items-center gap-1 w-fit hover:cursor-pointer bg-white hover:brightness-90">

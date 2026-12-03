@@ -105,16 +105,14 @@ model users {
 }
 
 model profile {
-  bio             String?
-  birthday        DateTime?    @db.Timestamptz(6)
-  id              BigInt       @id @default(autoincrement())
-  home_address    String?      @db.VarChar(255)
-  gender          gender_enum?
-  phone           String?      @unique @db.VarChar(50)
-  prefer_language String?      @db.VarChar(100)
-  user_id         BigInt?      @unique
-  username        String       @unique @db.VarChar(255)
-  users           users?       @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_unique_profile")
+  bio      String?
+  birthday DateTime?    @db.Timestamptz(6)
+  id       BigInt       @id @default(autoincrement())
+  gender   gender_enum?
+  phone    String?      @unique @db.VarChar(50)
+  user_id  BigInt?      @unique
+  username String       @unique @db.VarChar(255)
+  users    users?       @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_unique_profile")
 }
 
 model users_otp {

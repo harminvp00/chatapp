@@ -23,20 +23,20 @@ app.use(
       "http://localhost:5173",
       "http://127.0.0.1:5173"
     ],
-    methods: ['GET', 'POST'],
+    methods: ['GET', 'POST', 'PUT'],
     credentials: true,
   })
 );
 
 const server = createServer(app);
 const io = new Server(server, {
-  cors: {
+  cors: { 
     origin: [
       "http://localhost:5173",
       "http://127.0.0.1:5173",
       "http://10.152.124.61:5173"
     ],
-    methods: ['GET', 'POST'],
+    methods: ['GET', 'POST', "PUT"],
     credentials: true,
   }
 });

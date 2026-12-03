@@ -1,7 +1,6 @@
 
 import { Navbar } from "./Navbar.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
-import { FindFriends } from "../chat/FindFriends.jsx";
 import { Friend } from "../chat/Friend.jsx";
 import { SearchUser } from "../chat/SearchUser.jsx";
 import { UserList } from "./UserList.jsx";
@@ -22,7 +21,7 @@ export const Sidebar = () => {
 
                 <div className="">
                     {user?.friends.length === 0 ?
-                        <FindFriends /> :
+                        <p className="text-center mt-5 font-normal"> You did not have any friend yet </p> :
                         <> {
                             user?.friends.map((ele, index) => {
                                 return (

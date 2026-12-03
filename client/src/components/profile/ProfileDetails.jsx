@@ -3,7 +3,7 @@
 import { useAuth } from "../../context/AuthContext";
 
 export const ProfileDetails = () => {
-    
+
     const { user } = useAuth();
 
     return (
@@ -24,18 +24,9 @@ export const ProfileDetails = () => {
 
                     <p className="text-xl font-bold"> gender </p>
                     <p className="text-gray-500 text-[16px]"> {user?.profile?.gender ? user?.profile?.gender : 'Not Set'} </p>
-
-                    <p className="text-xl font-bold"> home address </p>
-                    <p className="text-gray-500 text-[16px]"> {user?.profile?.home_address ? user?.profile?.home_address : 'Not Set'} </p>
-
-                    <p className="text-xl font-bold"> phone </p>
-                    <p className="text-gray-500 text-[16px]"> {user?.profile?.phone ? user?.profile?.phone : 'Not Set'} </p>
-
-                    <p className="text-xl font-bold"> phone </p>
-                    <p className="text-gray-500 text-[16px]"> {user?.profile?.phone ? user?.profile?.phone : 'Not Set'} </p>
                     
-                    <p className="text-xl font-bold"> language </p>
-                    <p className="text-gray-500 text-[16px]"> {user?.profile?.prefer_language ? user?.profile?.prefer_language : 'Not Set'} </p>
+                    <p className="text-xl font-bold"> phone </p>
+                    <p className="text-gray-500 text-[16px]"> {user?.profile?.phone ? user?.profile?.phone : 'Not Set'} </p>
                 </div>
             </div>
         </div>
