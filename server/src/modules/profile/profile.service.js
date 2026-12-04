@@ -1,19 +1,11 @@
 
 
 import prisma from '../../config/prisma.js';
+import { updateProfile } from './profile.repository.js';
 
 export async function profileUpdateService(user_id, payload) {
 
-    const updateData = await prisma.profile.update({
-        where: {
-            user_id
-        }, data: {
-            bio: payload.bio,
-            birthday: payload.birthday,
-            gender: payload.gender,
-            phone: payload.phone
-        }
-    })
+    const updateData = await updateProfile(user_id, payload, prisma);
 
     if (!updateData) {
         return {
@@ -26,4 +18,8 @@ export async function profileUpdateService(user_id, payload) {
         success: true,
         message: "update operation successfully done"
     }
+}
+
+export async function sendMessageService() {
+
 }

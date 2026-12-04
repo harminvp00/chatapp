@@ -1,9 +1,11 @@
 
-import { profileUpdateService } from "./profile.service.js"
-export const profileUpdateController = async (req, res) => {
+import {
+    profileUpdateService,
+    sendMessageService
+} from "./profile.service.js";
 
+export const profileUpdateController = async (req, res) => {
     try {
-        console.log(req.body);
         // ===================================================
         // replace this condition with the zod condition soon
         // temporaray condition to make feature work without zod validation
@@ -25,10 +27,31 @@ export const profileUpdateController = async (req, res) => {
         return res.status(200).json(results);
 
     } catch (error) {
-        console.log(error  )
+        console.log(error)
         return res.status(400).json({
             success: false,
             message: error.name
         })
+    }
+}
+
+// this controller process of sending message to the specific client user only, secure layer
+export const sendMessageController = async (req, res) => {
+
+    const { message } = req.body;
+
+    if (!req.body.message) {
+        res.status(400).json({
+            success: false,
+            message: "the message is invalid or not provided by client"
+        })
+    }
+
+    const response = await sendMessageService(req.body.message);
+
+    return {
+        success: true,
+        message: "message is send",
+        acknowledge: null
     }
 }
