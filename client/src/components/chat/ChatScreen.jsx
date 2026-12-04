@@ -2,6 +2,7 @@
 import { ChatScreenHeader } from "./ChatScreenHeader.jsx";
 import chat_bg_image from '../../assets/chatscreen-bg.png'
 import { useDashboard } from "../../context/DashboardContext.jsx";
+import { SendMessage } from "./SendMessage.jsx";
 
 export const ChatScreen = () => {
 
@@ -19,7 +20,11 @@ export const ChatScreen = () => {
                     :
                     <>
                         <ChatScreenHeader />
-                        <div style={{ backgroundImage: `url(${chat_bg_image})`, height: `calc(100vh - 56px)` }} className={`w-full bg-center bg-no-repeat bg-cover`}>
+                        <div
+                            style={{ backgroundImage: `url(${chat_bg_image})`, height: `calc(100vh - 56px)` }}
+                            className='flex flex-col w-full bg-center bg-no-repeat bg-cover '>
+                            <div className="flex-1"></div>
+                            <SendMessage/>
                         </div>
                     </>
             }
