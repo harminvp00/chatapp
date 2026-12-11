@@ -19,7 +19,3 @@ export async function profileUpdateService(user_id, payload) {
         message: "update operation successfully done"
     }
 }
-
-export async function sendMessageService() {
-
-}

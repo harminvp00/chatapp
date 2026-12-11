@@ -1,7 +1,6 @@
 
 import {
     profileUpdateService,
-    sendMessageService
 } from "./profile.service.js";
 
 export const profileUpdateController = async (req, res) => {
@@ -35,23 +34,3 @@ export const profileUpdateController = async (req, res) => {
     }
 }
 
-// this controller process of sending message to the specific client user only, secure layer
-export const sendMessageController = async (req, res) => {
-
-    const { message } = req.body;
-
-    if (!req.body.message) {
-        res.status(400).json({
-            success: false,
-            message: "the message is invalid or not provided by client"
-        })
-    }
-
-    const response = await sendMessageService(req.body.message);
-
-    return {
-        success: true,
-        message: "message is send",
-        acknowledge: null
-    }
-}

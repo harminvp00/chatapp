@@ -1,12 +1,12 @@
 import { useDashboard } from "../../context/DashboardContext";
 
 export const Friend = ({
-    username, image_path
+    user_id, username, image_path
 }) => {
 
     const { handleOpenChat } = useDashboard();
     return (
-        <li onClick={() => { handleOpenChat(username, image_path) }}
+        <li onClick={() => { handleOpenChat(user_id, username, image_path) }}
             className="border-b flex items-center gap-5 px-10 py-2 hover:cursor-pointer">
             <img
                 className="w-12 h-12 border rounded-full shadow bg-cover"

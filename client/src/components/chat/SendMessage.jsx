@@ -1,9 +1,14 @@
 
 
 import { useState } from 'react';
+import { io } from 'socket.io-client';
+import { useDashboard } from '../../context/DashboardContext';
+
+const socket = io(import.meta.env.VITE_SERVER_URI);
 
 export const SendMessage = () => {
 
+    const { userInChat } = useDashboard();
     // states 
     const [message, setMessage] = useState(""); // used to store the message
 
@@ -11,7 +16,7 @@ export const SendMessage = () => {
         const response = await api.post("/chat/send-message", {
             message
         });
-        console.log(response?.data)
+        console.log(response?.data?.message)
     }
 
     return (
@@ -29,6 +34,7 @@ export const SendMessage = () => {
                 {/* button for sending a message, trigger an event  */}
                 <button
                     disabled={message == "" ? true : false}
+                    onClick={() => handleSendMessage}
                     type='button'
                     className="mx-2 bg-white border-none hover:cursor-pointer hover:opacity-50 transition-opacity ease-in duration-75 disabled:opacity-60 disabled:cursor-not-allowed"
                 >

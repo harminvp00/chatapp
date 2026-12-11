@@ -1,10 +1,8 @@
 
-import { useNavigate } from 'react-router-dom';
 import { useDashboard } from '../../context/DashboardContext';
 
 export function ChatScreenHeader() {
 
-    const navigateTo = useNavigate();     
     const { handleChatClose, userInChat } = useDashboard();
 
     return (
@@ -14,8 +12,8 @@ export function ChatScreenHeader() {
                 <svg className="hover:cursor-pointer hover:opacity-75" onClick={handleChatClose} xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill={"#010101"} ><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" /></svg>
             </div>
 
-            <div className="flex items-center gap-3 py-3" onClick={() => navigateTo("/profile/view") }>
-                <img className='w-8 h-8 rounded-full shadow' src={userInChat?.image} alt="" />
+            <div className="flex items-center gap-3 py-3">
+                <img onError={(event) => { event.target.src = "default_avatar.jpeg" }} className='w-8 h-8 rounded-full shadow' src={userInChat?.image} alt="" />
                 <span> {userInChat?.uname} </span>
             </div>
             <div className='flex-1 flex justify-end'>

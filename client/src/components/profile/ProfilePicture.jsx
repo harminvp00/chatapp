@@ -16,7 +16,15 @@ export const ProfilePicture = ({ handleLogout }) => {
 
     return (
         <div className="flex flex-col items-center justify-center gap-3 py-4 sm:mb-5">
-            <img className="w-50 h-50 rounded-full" src={user?.avatars?.image_path} alt="" />
+            <img
+                onError={(event) => {
+                    event.target.src = "default_avatar.jpeg";
+                }}
+                className="w-50 h-50 rounded-full"
+                src={user?.avatars?.image_path || "default_avatar.jpeg"}
+                alt={user?.avatars?.file_name}
+                title={user?.profile?.username}
+                />
             <h4 className="text-xl font-medium"> {user?.profile?.username} </h4>
 
             <div className="">

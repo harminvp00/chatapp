@@ -1,6 +1,5 @@
 
-import { success } from "zod";
-import { createConversation, getFriends, searchForUsername } from "./chat.service.js"
+import { createConversation, getFriends, searchForUsername, } from "./chat.service.js"
 
 
 // for list the user in database 
@@ -26,7 +25,7 @@ export const getFriendsController = async (req, res) => {
 
 // to search user based on username from the database
 export const searchUsersController = async (req, res) => {
-    try { 
+    try {
 
         const response = await searchForUsername(req.params.username);
         if (!response.success) {
@@ -51,12 +50,12 @@ export const searchUsersController = async (req, res) => {
             success: false,
             message: error.message
         })
-     }
+    }
 }
 
 
 export const createConversationController = async (req, res) => {
-    
+
     try {
         if (!req.body.member1 || !req.body.member2) {
             return res.status(404).json({
@@ -69,7 +68,7 @@ export const createConversationController = async (req, res) => {
 
         if (!response.success) {
             return res.status(400).json(response);
-        }   
+        }
 
         return res.status(201).json(response);
     } catch (error) {
@@ -77,5 +76,28 @@ export const createConversationController = async (req, res) => {
             success: false,
             message: error.message,
         })
+    }
+}
+
+
+// this controller process of sending message to the specific client user only, secure layer
+export const sendMessageController = async (req, res) => {
+
+    try {
+        if (!req.body.message) {
+            res.status(400).json({
+                success: false,
+                message: "the message is invalid or not provided by client"
+            })
+        }
+
+        const response = await sendMessageService(req.body.message);
+
+        if (!response.success) return res.status(400).json(response);
+        
+        return res.status(200).json(response);
+
+    } catch (error) {
+        console.log(error);
     }
 }

@@ -5,7 +5,7 @@ import { useDashboard } from "../../context/DashboardContext";
 export const UserList = () => {
 
     const { user } = useAuth();
-    const { userListAfterSearch, handleOpenChat, createConversation, swUsername } = useDashboard();
+    const { userListAfterSearch, userInChat, handleOpenChat, createConversation, swUsername } = useDashboard();
     const [friendsIDs, _friendsIDs] = useState(user.friends.map(ele => ele.users.id));
 
     return (
@@ -28,16 +28,21 @@ export const UserList = () => {
                                     // detail of one user 
                                     <div
                                         onClick={() => {
-                                            handleOpenChat(ele?.username, ele?.users?.avatars?.image_path)
+                                            handleOpenChat(
+                                                ele?.users?.id,
+                                                ele?.username,
+                                                ele?.users?.avatars?.image_path,
+                                            )
                                         }}
                                         className='flex items-center gap-2 px-5 py-4 hover:bg-[#f5f5f5] hover:cursor-pointer'
                                         key={`user-${index}`}>
 
+                                        {/* <p> {ele?.users?.id} </p> */}
                                         {/* profile image  */}
                                         <img
                                             className='w-10 h-10 rounded-full bg-cover shadow'
                                             onError={(event) => {
-                                                event.target.src = "/default_avatar.jpeg";
+                                                event.target.src = "default_avatar.jpeg";
                                             }}
                                             src={ele.users?.avatars?.image_path || "/default_avatar.jpeg"}
                                             alt={ele.users?.profile?.username} />

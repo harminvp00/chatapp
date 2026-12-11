@@ -41,13 +41,12 @@ export default function DashboardProvider({ children }) {
     }
 
     // handle open chat  
-    const handleOpenChat = (uname, image) => {
+    const handleOpenChat = (id, uname, image) => {
         setUserInChat(null); // set the user null
         setChatOpen(true)
         setUserInChat({
-            uname,
-            image
-        })
+            id, uname, image
+        });
     }
 
     function handleChatClose() {
