@@ -3,24 +3,57 @@
 import { useState } from 'react';
 import { io } from 'socket.io-client';
 import { useDashboard } from '../../context/DashboardContext';
-
+import { useAuth } from '../../context/AuthContext.jsx';
+import { useEffect } from 'react';
 const socket = io(import.meta.env.VITE_SERVER_URI);
 
 export const SendMessage = () => {
-
+    const { user } = useAuth();
     const { userInChat } = useDashboard();
-    // states 
-    const [message, setMessage] = useState(""); // used to store the message
 
+    // states
+    const [message, setMessage] = useState(""); // used to store the message
+    const [socketId, setSocketID] = useState(null);
+    const [chats, setChats] = useState([])
+    // handle Send Message 
     async function handleSendMessage() {
-        const response = await api.post("/chat/send-message", {
-            message
+        socket.emit("client-messages", message);
+        console.log('done this task')
+    }
+
+    useEffect(() => {
+        socket.on("connect", () => {
+            console.log("client is connected")
+            console.log(socket.id);
         });
-        console.log(response?.data?.message)
+    }, []);
+
+    useEffect(() => {
+        setInterval(() => {
+            socket.on('server-receive', (msg) => {
+                if (msg.length === 0) {
+                    console.log("No messages yet")
+                    return;
+                }
+                setChats(msg)
+            })
+        }, 3000);
+    })
+
+    function disconnectServer() {
+        socket.on('disconnect', () => {
+            console.log(socket.id);
+            console.log('disconnected')
+        });
+        console.log('disconnected')
+
     }
 
     return (
         <div className='flex bg-[#ffffff85] items-end justify-center p-2 py-3'>
+            <button className='mx- text-white font-bold rounded-xl bg-red-400 p-2 hover:cursor-pointer' type='button' onClick={() => disconnectServer()}>
+                Disconnect
+            </button>
             {/* input box for get and store the message */}
             <textarea
                 className='px-4 py-2 border rounded bg-white outline-0 h-10 max-h-50  w-[80%] lg:w-[40%] resize-none'
@@ -31,10 +64,11 @@ export const SendMessage = () => {
             />
 
             <div className='flex items-center justify-center pb-1'>
+
                 {/* button for sending a message, trigger an event  */}
                 <button
                     disabled={message == "" ? true : false}
-                    onClick={() => handleSendMessage}
+                    onClick={() => handleSendMessage()}
                     type='button'
                     className="mx-2 bg-white border-none hover:cursor-pointer hover:opacity-50 transition-opacity ease-in duration-75 disabled:opacity-60 disabled:cursor-not-allowed"
                 >

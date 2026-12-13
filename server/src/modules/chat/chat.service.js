@@ -90,11 +90,15 @@ export const searchForUsername = async (username) => {
 
 }
 
-export async function sendMessageService(message) {
+export async function sendMessageService(payload) {
 
-    console.log(message)
+    console.log(payload)
+
+
     // direct socket communication, without saving message yet
-    io.on('send-message', (message) => {
-        console.log(message)
-    })
+    // io.on('send-message', (message) => {
+    //     console.log(message)
+    // })
+
+    return { message: "Cool" }
 }

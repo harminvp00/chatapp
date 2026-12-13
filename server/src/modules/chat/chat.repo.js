@@ -82,7 +82,7 @@ export async function findByUsername(matchString, db = prisma) {
             username: {
                 contains: matchString
             }
-        },
+        },  
         select: {
             username: true,
             users: {

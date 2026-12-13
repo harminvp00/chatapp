@@ -55,7 +55,6 @@ export const searchUsersController = async (req, res) => {
 
 
 export const createConversationController = async (req, res) => {
-
     try {
         if (!req.body.member1 || !req.body.member2) {
             return res.status(404).json({
@@ -63,7 +62,6 @@ export const createConversationController = async (req, res) => {
                 message: "One of the two field is missing, [senderID, receiverID]"
             })
         }
-
         const response = await createConversation(req.body);
 
         if (!response.success) {
@@ -79,25 +77,19 @@ export const createConversationController = async (req, res) => {
     }
 }
 
-
 // this controller process of sending message to the specific client user only, secure layer
 export const sendMessageController = async (req, res) => {
-
     try {
-        if (!req.body.message) {
+        if (!req.body) {
             res.status(400).json({
                 success: false,
                 message: "the message is invalid or not provided by client"
             })
         }
-
-        const response = await sendMessageService(req.body.message);
-
+        const response = await sendMessageService(req.body);
         if (!response.success) return res.status(400).json(response);
-        
         return res.status(200).json(response);
-
     } catch (error) {
-        console.log(error);
+        console.log(error); 
     }
 }

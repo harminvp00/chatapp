@@ -39,19 +39,27 @@ export const io = new Server(server, {
     ],
     methods: ['GET', 'POST', "PUT"],
     credentials: true,
-  }
+  },
+
+  // handle disconnection by pretending that there was no disconnection, this feature is called 'connection state recovery', it temporarily store all connection state and try to recovers it when it is reconnects, 
+  connectionStateRecovery: {}
 });
 
+let messages = [];
 io.on("connection", (socket) => {
-  console.log('user is connected');
 
-  socket.on("message", (msg) => {
-    console.log(msg)
-  })
+  console.log(socket.id)
+  setInterval(() => {
+    socket.emit("server-receive", messages.length === 0 ? [] : messages)
+  }, 3000)
+
+  socket.on('client-messages', (msg) => {
+    messages.push(msg);
+  });
 
   socket.on("disconnect", () => {
     console.log('disconnects');
-  })
+  });
 })
 
 // application server

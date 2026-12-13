@@ -29,6 +29,7 @@ export const Login = () => {
 
   // the response state, this show the message on the screen
   const [message, setMessage] = useState(null);
+  const [response, setResponse] = useState(null);
 
   useEffect(() => {
     const param = new URLSearchParams(window.location.search);

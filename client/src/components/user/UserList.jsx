@@ -21,6 +21,7 @@ export const UserList = () => {
                             <h2 className="px-5 pt-2"> search results for '<b>{swUsername}</b>' </h2>
                             {userListAfterSearch.map((ele, index) => {
 
+                                console.log(ele)
                                 if (ele?.users?.id === user?.id) {
                                     return null;
                                 }
@@ -32,6 +33,7 @@ export const UserList = () => {
                                                 ele?.users?.id,
                                                 ele?.username,
                                                 ele?.users?.avatars?.image_path,
+
                                             )
                                         }}
                                         className='flex items-center gap-2 px-5 py-4 hover:bg-[#f5f5f5] hover:cursor-pointer'
