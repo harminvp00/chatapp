@@ -16,12 +16,11 @@ export const UserList = () => {
                 className='w-full flex flex-col'>
                 <div>
                     {userListAfterSearch.length == 0 ?
-                        <p className='px-1 py-4 text-center'> No records are found, <br /> who contain "<b>{swUsername}</b>" in username </p> :
+                        <p className='px-1 py-4 text-center'> No records are found, <br /> who contain "<b>{swUsername.length > 15 ? `${swUsername.slice(0, 5)}...` : swUsername }</b>" in username </p> :
                         <>
                             <h2 className="px-5 pt-2"> search results for '<b>{swUsername}</b>' </h2>
                             {userListAfterSearch.map((ele, index) => {
 
-                                console.log(ele)
                                 if (ele?.users?.id === user?.id) {
                                     return null;
                                 }
@@ -33,7 +32,6 @@ export const UserList = () => {
                                                 ele?.users?.id,
                                                 ele?.username,
                                                 ele?.users?.avatars?.image_path,
-
                                             )
                                         }}
                                         className='flex items-center gap-2 px-5 py-4 hover:bg-[#f5f5f5] hover:cursor-pointer'

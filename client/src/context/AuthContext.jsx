@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 const AuthContext = createContext();
 import api from "../api/api.js";
-
+import { contextNotFound } from "../Errors/context.error.js";
 // Auth provider 
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -61,7 +61,7 @@ export default function AuthProvider({ children }) {
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {
-    throw new Error("useAuth must be used inside AuthProvider");
+    throw new contextNotFound();
   }
   return context;
 };

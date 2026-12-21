@@ -8,11 +8,10 @@ import { useDashboard } from "../../context/DashboardContext.jsx";
 
 export const Sidebar = () => {
     const { user } = useAuth();
-
-    const { swUsername, enableUserListView } = useDashboard();
+    const { enableUserListView } = useDashboard();
 
     return (
-        <div className="w-90">
+        <div className="w-80">
             {/* top navigation for profile, setting, notification and logout  */}
             <Navbar />
             <SearchUser />
@@ -31,6 +30,7 @@ export const Sidebar = () => {
                                         user_id={ele?.users?.id}
                                         username={ele?.users?.profile?.username}
                                         image_path={ele?.users?.avatars?.image_path}
+                                        conversation_id={ele?.users?.conversation_members[0].conversation_id}
                                     />
                                 )
                             })

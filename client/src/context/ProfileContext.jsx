@@ -1,6 +1,7 @@
 
 
 import { createContext, useContext, useState } from 'react';
+import { contextNotFound } from '../Errors/context.error';
 
 const ProfileContext = createContext();
 export default function ProfileProvider({ children }) {
@@ -19,7 +20,7 @@ export default function ProfileProvider({ children }) {
 export const useProfile = () => {
     const profile_context = useContext(ProfileContext);
     if (!profile_context) {
-        throw new Error("useProfile should be used inside the ProfileProvider.");
+        throw new contextNotFound();
     }
     return profile_context;
 }

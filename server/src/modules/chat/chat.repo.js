@@ -69,6 +69,9 @@ export async function fetchFriends(user_id, conversation_ids = [], db = prisma) 
                     id: true,
                     avatars: { select: { image_path: true } },
                     profile: { select: { username: true } },
+                    conversation_members: {
+                        select: { conversation_id: true }
+                    }
                 }
             }
         }

@@ -1,9 +1,12 @@
 
-import { createContext, useContext } from "react"
+import { createContext, useContext } from "react";
+import { contextNotFound } from "../Errors/context.error.js";
 import { useState, useMemo } from "react";
 import { io } from 'socket.io-client';
 import api from "../api/api.js";
 import { useAuth } from "./AuthContext.jsx";
+import { useSocket } from "./SocketContext.jsx";
+
 
 const DashboardContext = createContext();
 
@@ -11,6 +14,8 @@ export default function DashboardProvider({ children }) {
     const socket = useMemo(() => io("http://localhost:3000"), [])
 
     const { user } = useAuth();
+    const { userOnline, joinRoom } = useSocket();
+
     // states
     const [socketID, setSocketID] = useState(null);
     const [chatOpen, setChatOpen] = useState(false);
@@ -34,7 +39,6 @@ export default function DashboardProvider({ children }) {
     function connectToSocket() {
         socket.on('conenction', () => {
             setSocketID(socket.id);
-            console.log("Connected:: " + socketID)
         });
 
         socket.emit("welcome", "hello from harmin")
@@ -42,11 +46,17 @@ export default function DashboardProvider({ children }) {
 
     // handle open chat  
     const handleOpenChat = (id, uname, image, conversation_id) => {
-        setUserInChat(null); // set the user null
+
+        // state call and changes 
+        setUserInChat(null);
         setChatOpen(true)
         setUserInChat({
             id, uname, image, conversation_id
         });
+
+        // socket calls 
+        userOnline()
+        joinRoom(`Room-${conversation_id}`)
     }
 
     function handleChatClose() {
@@ -80,7 +90,7 @@ export const useDashboard = () => {
     const dashboard_context = useContext(DashboardContext);
 
     if (!dashboard_context) {
-        throw new Error("useDashboard must be used inside AuthProvider")
+        throw new contextNotFound();
     }
 
     return dashboard_context;

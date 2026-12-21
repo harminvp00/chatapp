@@ -1,15 +1,22 @@
 
 import { useDashboard } from '../../context/DashboardContext';
+import { useSocket } from '../../context/SocketContext';
 
 export function ChatScreenHeader() {
 
     const { handleChatClose, userInChat } = useDashboard();
+    const { disconnectServer } = useSocket();
 
     return (
         <header className='flex items-center gap-3 px-3 bg-[#f5f5f5] '>
 
             <div className="py-3">
-                <svg className="hover:cursor-pointer hover:opacity-75" onClick={() => handleChatClose()} xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill={"#010101"} ><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" /></svg>
+                <svg className="hover:cursor-pointer hover:opacity-75"
+                    onClick={() => {
+                        handleChatClose()
+                        disconnectServer()
+                    }}
+                    xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill={"#010101"} ><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" /></svg>
             </div>
 
             <div className="flex items-center gap-3 py-3">

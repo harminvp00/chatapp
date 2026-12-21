@@ -1,3 +1,4 @@
+
 // plugins
 import express from "express";
 import { Server } from 'socket.io';
@@ -14,6 +15,7 @@ import prisma from "./src/config/prisma.js";
 import routes from "./src/routes/index.js";
 import { _env } from "./src/config/env.js";
 import { limiter } from "./src/middlewares/RateLimit.js";
+import { map } from "zod";
 
 // instances for server/websockets
 const app = express();
@@ -27,6 +29,10 @@ app.use(
     credentials: true,
   })
 );
+// other middlewares 
+app.use(cookieParser());
+app.use(express.json());
+app.use(limiter);
 
 const server = http.createServer(app);
 
@@ -45,30 +51,46 @@ export const io = new Server(server, {
   connectionStateRecovery: {}
 });
 
-let messages = [];
+
+const userMap = {};
+const messages = [];
+
 io.on("connection", (socket) => {
+  console.log("User Connecteed To (Server)");
+  
+  socket.on('join-room', (room, callback) => {
+    socket.join(room);
+    callback({
+      status: 'OK',
+      message: `Joined ${room} successfully`
+    });
+    console.log(socket.rooms);
+  })
+  console.log(socket.rooms) 
 
-  console.log(socket.id)
-  setInterval(() => {
-    socket.emit("server-receive", messages.length === 0 ? [] : messages)
-  }, 3000)
-
-  socket.on('client-messages', (msg) => {
-    messages.push(msg);
+  // on online
+  socket.on('online', ({ user_id, socket_id }) => {
+    userMap[user_id] = socket_id;
   });
 
+  socket.on('send', (message)=>{
+    messages.push(message);
+    socket.to(userMap[message.receiver]).emit("receive", messages);
+  });
+
+
+  // on disconnect 
   socket.on("disconnect", () => {
     console.log('disconnects');
   });
-})
+});
+
+app.set('io', io)
 
 // application server
 startApp(server);
 
-// other middlewares 
-app.use(cookieParser());
-app.use(express.json());
-app.use(limiter);
+
 
 // status routes
 app.get("/", (req, res) => {
@@ -96,6 +118,7 @@ const shutdown = async () => {
 
   await prisma.$disconnect();
 
+  io.close();
   server.close(() => {
     console.log("Server closed.");
     process.exit(0);
