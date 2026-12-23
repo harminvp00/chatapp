@@ -29,8 +29,15 @@ export default function SocketProvider({ children }) {
         });
     }, []);
 
+    useEffect(() => {
+        socket.on('hello', (msg) => {
+            console.log(msg)
+        })
+    })
+
+        
     // receiver 
-    socket.on("receive", (messages) => {
+    socket.on("receive", (messages) => {    
         setChats(messages);
     })
 

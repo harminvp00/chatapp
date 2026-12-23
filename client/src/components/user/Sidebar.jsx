@@ -11,7 +11,7 @@ export const Sidebar = () => {
     const { enableUserListView } = useDashboard();
 
     return (
-        <div className="w-80">
+        <div className="w-90">
             {/* top navigation for profile, setting, notification and logout  */}
             <Navbar />
             <SearchUser />
@@ -23,6 +23,7 @@ export const Sidebar = () => {
                         <p className="text-center mt-5 font-normal"> You did not have any friend yet </p> :
                         <> {
                             user?.friends.map((ele, index) => {
+                                console.log(ele);
                                 return (
                                     // One User info
                                     <Friend

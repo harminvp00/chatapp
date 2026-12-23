@@ -1,12 +1,8 @@
 
-import { useState } from 'react';
 import { useSocket } from '../../context/SocketContext.jsx';
-import { useDashboard } from "../../context/DashboardContext.jsx";
 
 export const SendMessage = () => {
     const { message, setMessage, sendMessageTo } = useSocket();
-    const { userInChat } = useDashboard();
-    const [receiver, setReceiver] = useState(userInChat?.id);
 
     return (
         <div className='flex bg-[#ffffff85] items-end justify-center p-2 py-3'>

@@ -8,13 +8,12 @@ import {
     fetchUserWithConversation,
     addMemberToConversation,
 } from "./chat.repo.js";
-import { io } from "../../../server.js";
+
 /**
  * find if the conversation already exists
  * if the conversation does not exist between users, then create new one
  * update clients
  */
-
 export const createConversation = async (payload) => {
 
     // payload = { member1: '9', member2: '11', conversations_ids: ['151'] }

@@ -54,10 +54,12 @@ export default function DashboardProvider({ children }) {
             id, uname, image, conversation_id
         });
 
+        console.log(conversation_id)
         // socket calls 
         userOnline()
-        joinRoom(`Room-${conversation_id}`)
-    }
+        joinRoom(`room:${conversation_id}`)
+        
+    }   
 
     function handleChatClose() {
         // this method is close the open chat in dashboard 

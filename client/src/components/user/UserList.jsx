@@ -9,11 +9,11 @@ export const UserList = () => {
     const [friendsIDs, _friendsIDs] = useState(user.friends.map(ele => ele.users.id));
 
     return (
-        <div className='w-90 relative'>
+        <div className='w-full relative'>
 
             {/* Container for the input and its result list of user */}
             <div style={{ height: `calc(100vh - 56px)` }}
-                className='w-full flex flex-col'>
+                className='flex flex-col'>
                 <div>
                     {userListAfterSearch.length == 0 ?
                         <p className='px-1 py-4 text-center'> No records are found, <br /> who contain "<b>{swUsername.length > 15 ? `${swUsername.slice(0, 5)}...` : swUsername }</b>" in username </p> :
@@ -34,7 +34,7 @@ export const UserList = () => {
                                                 ele?.users?.avatars?.image_path,
                                             )
                                         }}
-                                        className='flex items-center gap-2 px-5 py-4 hover:bg-[#f5f5f5] hover:cursor-pointer'
+                                        className='border w-full flex items-center gap-2 px-5 py-4 hover:bg-[#f5f5f5] hover:cursor-pointer'
                                         key={`user-${index}`}>
 
                                         {/* <p> {ele?.users?.id} </p> */}

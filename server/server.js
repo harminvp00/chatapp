@@ -9,14 +9,13 @@ import cookieParser from "cookie-parser";
 
 // configurations
 import startApp from "./src/app.js";
+import initSocket from "./src/modules/socket/index.js";
 import prisma from "./src/config/prisma.js";
 
 // server routes
 import routes from "./src/routes/index.js";
 import { _env } from "./src/config/env.js";
 import { limiter } from "./src/middlewares/RateLimit.js";
-import { map } from "zod";
-
 // instances for server/websockets
 const app = express();
 app.use(
@@ -36,61 +35,11 @@ app.use(limiter);
 
 const server = http.createServer(app);
 
-export const io = new Server(server, {
-  cors: {
-    origin: [
-      "http://localhost:5173",
-      "http://127.0.0.1:5173",
-      "http://10.152.124.61:5173"
-    ],
-    methods: ['GET', 'POST', "PUT"],
-    credentials: true,
-  },
-
-  // handle disconnection by pretending that there was no disconnection, this feature is called 'connection state recovery', it temporarily store all connection state and try to recovers it when it is reconnects, 
-  connectionStateRecovery: {}
-});
-
-
-const userMap = {};
-const messages = [];
-
-io.on("connection", (socket) => {
-  console.log("User Connecteed To (Server)");
-  
-  socket.on('join-room', (room, callback) => {
-    socket.join(room);
-    callback({
-      status: 'OK',
-      message: `Joined ${room} successfully`
-    });
-    console.log(socket.rooms);
-  })
-  console.log(socket.rooms) 
-
-  // on online
-  socket.on('online', ({ user_id, socket_id }) => {
-    userMap[user_id] = socket_id;
-  });
-
-  socket.on('send', (message)=>{
-    messages.push(message);
-    socket.to(userMap[message.receiver]).emit("receive", messages);
-  });
-
-
-  // on disconnect 
-  socket.on("disconnect", () => {
-    console.log('disconnects');
-  });
-});
-
-app.set('io', io)
+// the function invoked socket into the application 
+initSocket(server);
 
 // application server
 startApp(server);
-
-
 
 // status routes
 app.get("/", (req, res) => {
