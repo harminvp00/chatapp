@@ -8,6 +8,7 @@ import { useDashboard } from "../../context/DashboardContext.jsx";
 
 export const Sidebar = () => {
     const { user } = useAuth();
+    console.log(user)
     const { enableUserListView } = useDashboard();
 
     return (
@@ -23,7 +24,6 @@ export const Sidebar = () => {
                         <p className="text-center mt-5 font-normal"> You did not have any friend yet </p> :
                         <> {
                             user?.friends.map((ele, index) => {
-                                console.log(ele);
                                 return (
                                     // One User info
                                     <Friend
@@ -31,7 +31,7 @@ export const Sidebar = () => {
                                         user_id={ele?.users?.id}
                                         username={ele?.users?.profile?.username}
                                         image_path={ele?.users?.avatars?.image_path}
-                                        conversation_id={ele?.users?.conversation_members[0].conversation_id}
+                                        conversation_id={ele?.users?.conversation_members[0]?.conversation_id}
                                     />
                                 )
                             })

@@ -55,6 +55,7 @@ export async function fetchUserWithConversation(user_id, conversation_ids = [], 
 
 // Get All Friend from the database
 export async function fetchFriends(user_id, conversation_ids = [], db = prisma) {
+    console.log(user_id, conversation_ids)
     return await db.conversation_members.findMany({
         where: {
             user_id: {
@@ -68,11 +69,10 @@ export async function fetchFriends(user_id, conversation_ids = [], db = prisma) 
                 select: {
                     id: true,
                     avatars: { select: { image_path: true } },
+                    conversation_members: { where: { conversation_id: { in: conversation_ids }},  select: { conversation_id: true}},
                     profile: { select: { username: true } },
-                    conversation_members: {
-                        select: { conversation_id: true }
-                    }
-                }
+                }, 
+                
             }
         }
     })
@@ -85,7 +85,7 @@ export async function findByUsername(matchString, db = prisma) {
             username: {
                 contains: matchString
             }
-        },  
+        },
         select: {
             username: true,
             users: {

@@ -43,7 +43,16 @@ export default function initSocket(server) {
 
         // on online
         socket.on('online', ({ user_id, socket_id }) => {
-            userMap[user_id] = socket_id;
+
+            if (Object.hasOwn(userMap, user_id)) {
+                if (userMap[user_id] === socket_id) {
+                    return;
+                } else {
+                    userMap[user_id] = socket_id;
+                    clients++;
+                }
+            }
+            
         });
 
         socket.on('send', (message) => {
