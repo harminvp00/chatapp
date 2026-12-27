@@ -10,7 +10,6 @@ const socketContext = createContext();
 const socket = io(import.meta.env.VITE_SERVER_URI, {
     reconnectionDelayMax: 10000
 });
-const manager = new Manager(import.meta.env.VITE_SERVER_URI);
 
 // socket provider 
 export default function SocketProvider({ children }) {
@@ -19,27 +18,24 @@ export default function SocketProvider({ children }) {
   
     const [socketId, setSocketId] = useState(null);
     const [receiverId, setReceiverId] = useState(null);
-    
-    const [message, setMessage] = useState("");
-    const [chats, setChats] = useState();
+    const [roomID, setRoomID] = useState();
+    const [chats, setChats] = useState([]);
+
+    // I need a message model to send it to the receiver 
+    const [message, setMessage] = useState();
 
     useEffect(() => {
         socket.on("connect", () => {
-            console.log("User connected To (clinet)", socket.id);
+            console.log("User connected To (Clinet)", socket.id);
         });
     }, []);
 
-    useEffect(() => {
-        socket.on('hello', (msg) => {
-            console.log(msg)
-        })
-    })
-
-        
-    // receiver 
-    socket.on("receive", (messages) => {    
-        setChats(messages);
-    })
+   
+    function receiveMessage() {
+        socket.on("receive", (message) => {
+            chats.push(message);        
+        });
+    }
 
     function joinRoom(room) {
         socket.emit('join-room', room, (response) => {
@@ -47,13 +43,20 @@ export default function SocketProvider({ children }) {
         });
     }
 
-    function sendMessageTo(receiver, message){
-        socket.emit("send", {
+    function sendMessageTo(receiver, message) {
+
+        const messageModel = {
+            private: true,
             sender: user?.id,
             receiver,
             content: message,
-        });
-        setMessage("")
+            room: roomID
+        }
+
+        socket.emit("send", messageModel);
+        chats.push(messageModel);
+        setMessage("");
+        receiveMessage()
     }
     
     function userOnline() {
@@ -77,8 +80,8 @@ export default function SocketProvider({ children }) {
     return <socketContext.Provider
         value={{
             socketId, setSocketId, receiverId, setReceiverId,
-            message, setMessage, chats, setChats, sendMessageTo,
-            handleSendMessage, disconnectServer, userOnline, joinRoom
+            message, setMessage, sendMessageTo, roomID, setRoomID,
+            handleSendMessage, disconnectServer, userOnline, joinRoom, chats
         }}>
         {children}
     </socketContext.Provider>

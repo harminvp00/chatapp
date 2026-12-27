@@ -8,7 +8,6 @@ import { useDashboard } from "../../context/DashboardContext.jsx";
 
 export const Sidebar = () => {
     const { user } = useAuth();
-    console.log(user)
     const { enableUserListView } = useDashboard();
 
     return (

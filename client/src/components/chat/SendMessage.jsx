@@ -1,7 +1,9 @@
 
+import { useDashboard } from '../../context/DashboardContext.jsx';
 import { useSocket } from '../../context/SocketContext.jsx';
 
 export const SendMessage = () => {
+    const { userInChat } = useDashboard();
     const { message, setMessage, sendMessageTo } = useSocket();
 
     return (

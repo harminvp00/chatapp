@@ -14,7 +14,7 @@ export default function DashboardProvider({ children }) {
     const socket = useMemo(() => io("http://localhost:3000"), [])
 
     const { user } = useAuth();
-    const { userOnline, joinRoom } = useSocket();
+    const { userOnline, joinRoom, roomID, setRoomID } = useSocket();
 
     // states
     const [socketID, setSocketID] = useState(null);
@@ -36,25 +36,24 @@ export default function DashboardProvider({ children }) {
         });
     }
 
-    function connectToSocket() {
-        socket.on('conenction', () => {
-            setSocketID(socket.id);
-        });
-
-        socket.emit("welcome", "hello from harmin")
-    }
+    // function connectToSocket() {
+    //     socket.on('conenction', () => {
+    //         setSocketID(socket.id);
+    //     });
+    // }
 
     // handle open chat  
     const handleOpenChat = (id, uname, image, conversation_id) => {
 
-        // state call and changes 
-        setUserInChat(null);
-        setChatOpen(true)
-        setUserInChat({
-            id, uname, image, conversation_id
-        });
+        // if user click on same friend then rest code will not execute 
+        if(userInChat?.id === id) return;
 
-        console.log(conversation_id)
+        setUserInChat(null); // init receiver info null / clear previous receiver info 
+        setChatOpen(true); // open side panel for chatting
+
+        setUserInChat({ id, uname, image, conversation_id }); // setup receiver information 
+        setRoomID(`room:${conversation_id}`); // init room id 
+
         // socket calls 
         userOnline()
         joinRoom(`room:${conversation_id}`)
@@ -62,7 +61,7 @@ export default function DashboardProvider({ children }) {
     }   
 
     function handleChatClose() {
-        // this method is close the open chat in dashboard 
+        // this method is close the chat panel in dashboard
         setChatOpen(false);
         setUserInChat(null);
     }
@@ -78,7 +77,7 @@ export default function DashboardProvider({ children }) {
             value={{
                 socketID, setSocketID, chatOpen, setChatOpen,
                 userInChat, setUserInChat, swUsername, setSWUsername,
-                userListAfterSearch, enableUserListView, handleFetchUserList, connectToSocket,
+                userListAfterSearch, enableUserListView, handleFetchUserList,
                 createConversation, handleOpenChat, handleChatClose, resetStates,
             }}>
 

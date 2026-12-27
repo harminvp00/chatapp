@@ -10,16 +10,12 @@ import { useDashboard } from "../../context/DashboardContext.jsx";
 export const Dashboard = () => {
 
   const { loading, } = useAuth();
-  const { connectToSocket, resetStates, enableUserListView } = useDashboard();
+  const { resetStates, enableUserListView } = useDashboard();
 
   // loader condition if user not load
   if (loading) {
     return <Loader message="Please waits 2 min while we fetching details" />;
   }
-
-  useEffect(() => {
-    connectToSocket();
-  }, []);
 
   return (
     <div

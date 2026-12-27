@@ -5,10 +5,12 @@ import { useDashboard } from "../../context/DashboardContext.jsx";
 import { SendMessage } from "./SendMessage.jsx";
 import { SenderMessage } from "../message/SenderMessage.jsx";
 import { ReceiverMessage } from "../message/ReceiverMessage.jsx";
+import { useSocket } from "../../context/SocketContext.jsx";
 
 export const ChatScreen = () => {
 
     const { chatOpen } = useDashboard();
+    const { chats } = useSocket();
 
     return (
         <div className="flex-1">
@@ -26,7 +28,13 @@ export const ChatScreen = () => {
                         <ChatScreenHeader />
 
                         <div className="w-full absolute z-100 grid">
-                           
+                            {/* {
+                                chats.length === 0 ?
+                                    "No message are available" :
+                                    chats.map((ele) => {
+                                        console.log(ele)
+                                    })
+                            } */}
                         </div>
                         
                         <div
