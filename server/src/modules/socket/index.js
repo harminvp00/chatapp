@@ -1,10 +1,9 @@
 
 import { Server } from "socket.io";
-import prisma from "../../config/prisma.js";
-
+    
 export let io;
 const userMap = {};
-const messages = [];
+const messages = {};
 let clients = 0;
 
 export default async function initSocket(server) {
@@ -30,11 +29,16 @@ export default async function initSocket(server) {
 
         socket.on('join-room', (room, callback) => {
             socket.join(room);
-            console.log(socket.rooms)
+
             callback({
                 status: 'OK',
                 message: `Joined ${room} successfully`
             });
+
+            if (messages[room] !== undefined) {
+                return;
+            }
+            messages[room] = [];
         });
 
 
@@ -52,20 +56,11 @@ export default async function initSocket(server) {
         });
 
         socket.on('send', async (message) => {
-            messages.push(message);
+            messages[message.room].push(message);
 
             if (message?.room || message?.private) {
-                // const response = await prisma.$transaction(async (tx) => {
-                //     const conversation_id = room.slice(5);
-                //     return await tx.messages.create({
-                //         data: {
-                //             ciphertext: message?.content,
-                //             sender_id: message?.sender,
-                //             conversation_id,
-                //         }
-                //     })
-                // })
-                socket.to(message?.room).emit("receive", message);
+
+                socket.to(message?.room).emit("receive", messages[message.room]);
             }
         });
 

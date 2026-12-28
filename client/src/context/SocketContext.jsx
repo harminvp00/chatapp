@@ -33,6 +33,7 @@ export default function SocketProvider({ children }) {
    
     function receiveMessage() {
         socket.on("receive", (message) => {
+            console.log(message);
             chats.push(message);        
         });
     }
